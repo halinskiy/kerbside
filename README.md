@@ -60,13 +60,43 @@ handing the site to a real customer.
 
 ## Deploying
 
+Two targets. `DEPLOY_TARGET=pages` is the only difference in the build: it switches the
+base path from `/` to `/kerbside/`.
+
+### GitHub Pages (current preview)
+
+```bash
+npm run deploy:pages
+```
+
+Builds, adds `.nojekyll`, and force pushes `dist/` to the `gh-pages` branch. Live at
+**https://halinskiy.github.io/kerbside/**.
+
+Pages serves static files only, so **`/api/enquiry` does not exist there**. The form
+detects the failure and offers a prefilled email and the phone number instead, so the
+lead still reaches someone. To make the form post properly from Pages, deploy the Worker
+and point the site at it:
+
+```bash
+npx wrangler deploy                      # gives you kerbside.<subdomain>.workers.dev
+npx wrangler secret put ALLOWED_ORIGIN   # https://halinskiy.github.io
+echo 'VITE_ENQUIRY_ENDPOINT=https://kerbside.<subdomain>.workers.dev/api/enquiry' > .env
+npm run deploy:pages
+```
+
+`ALLOWED_ORIGIN` is what switches CORS on in the Worker. Left unset the endpoint answers
+same origin only, which is correct for the Cloudflare deployment below.
+
+### Cloudflare Worker (recommended for the real site)
+
 ```bash
 npx wrangler login
 npm run deploy
 ```
 
+One origin serves both the assets and the API, so no CORS and no split configuration.
 Then point the domain at the Worker in the Cloudflare dashboard, and update `index.html`
-(the canonical link and the JSON-LD block) to the real address.
+(the canonical link, `og:url` and the JSON-LD block) to the real address.
 
 ## Structure
 

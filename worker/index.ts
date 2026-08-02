@@ -13,6 +13,9 @@ export interface Env {
   ASSETS: Fetcher;
   ENQUIRIES?: KVNamespace;
   ENQUIRY_WEBHOOK?: string;
+  /** Set when the front end is hosted elsewhere, e.g. GitHub Pages.
+      Left unset the endpoint is same origin and needs no CORS. */
+  ALLOWED_ORIGIN?: string;
 }
 
 type Enquiry = {
@@ -29,10 +32,25 @@ type Enquiry = {
 const MAX = 2000;
 const str = (v: unknown) => (typeof v === 'string' ? v.trim().slice(0, MAX) : '');
 
-const json = (body: unknown, status = 200) =>
+const cors = (env: Env): Record<string, string> =>
+  env.ALLOWED_ORIGIN
+    ? {
+        'access-control-allow-origin': env.ALLOWED_ORIGIN,
+        'access-control-allow-methods': 'POST, OPTIONS',
+        'access-control-allow-headers': 'content-type',
+        'access-control-max-age': '86400',
+        vary: 'origin',
+      }
+    : {};
+
+const json = (body: unknown, status = 200, env?: Env) =>
   new Response(JSON.stringify(body), {
     status,
-    headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' },
+    headers: {
+      'content-type': 'application/json; charset=utf-8',
+      'cache-control': 'no-store',
+      ...(env ? cors(env) : {}),
+    },
   });
 
 export default {
@@ -40,13 +58,16 @@ export default {
     const url = new URL(request.url);
 
     if (url.pathname === '/api/enquiry') {
-      if (request.method !== 'POST') return json({ error: 'method_not_allowed' }, 405);
+      if (request.method === 'OPTIONS') {
+        return new Response(null, { status: 204, headers: cors(env) });
+      }
+      if (request.method !== 'POST') return json({ error: 'method_not_allowed' }, 405, env);
 
       let raw: Record<string, unknown>;
       try {
         raw = (await request.json()) as Record<string, unknown>;
       } catch {
-        return json({ error: 'bad_json' }, 400);
+        return json({ error: 'bad_json' }, 400, env);
       }
 
       const enquiry: Enquiry = {
@@ -61,7 +82,7 @@ export default {
       };
 
       if (!enquiry.name || !enquiry.contact || !enquiry.postcode) {
-        return json({ error: 'missing_fields' }, 422);
+        return json({ error: 'missing_fields' }, 422, env);
       }
 
       const record = {
@@ -101,7 +122,7 @@ export default {
         );
       }
 
-      return json({ ok: true, id });
+      return json({ ok: true, id }, 200, env);
     }
 
     return env.ASSETS.fetch(request);
