@@ -1,0 +1,23 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "kerbside",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-07-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application"
+  },
+  "observability": {
+    "enabled": true
+  }
+
+  // Optional, both degrade gracefully when absent:
+  //
+  // "kv_namespaces": [
+  //   { "binding": "ENQUIRIES", "id": "<create with: wrangler kv namespace create ENQUIRIES>" }
+  // ]
+  //
+  // Webhook for instant notification (Telegram bot, Slack, Make):
+  //   wrangler secret put ENQUIRY_WEBHOOK
+}

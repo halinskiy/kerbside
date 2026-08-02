@@ -1,0 +1,150 @@
+/* ============================================================
+   KERBSIDE DESIGN SYSTEM — TOKENS
+   Single source of truth. No component may hardcode a value
+   that exists here. Scales are closed sets: pick a step, never
+   invent one in between.
+   ============================================================ */
+
+:root {
+  /* ---------- 1. COLOUR ------------------------------------
+     Neutral ramp carries 95% of the interface. Brand is used
+     for exactly one thing per screen: the primary action.     */
+  --ink-900: #141414; /* headings, primary text            */
+  --ink-700: #3d3d3d; /* strong body                        */
+  --ink-500: #6a6a6a; /* secondary body, captions           */
+  --ink-300: #767676; /* placeholder, disabled              */
+  --ink-100: #d8d8d8; /* strong hairline                    */
+
+  --line: #e9e7e4; /* default hairline                      */
+  --line-strong: #d9d6d2;
+
+  --surface: #ffffff;
+  --surface-muted: #f7f6f4; /* section alternation          */
+  --surface-sunken: #efece7; /* inputs at rest, wells       */
+  --surface-invert: #141414;
+
+  --brand-700: #1533c4;
+  --brand-600: #1b4dff; /* primary action                   */
+  --brand-500: #4470ff;
+  --brand-100: #dde5ff;
+  --brand-50: #f0f4ff;
+
+  --pass-600: #0c7a4f; /* "no faults found" semantics       */
+  --pass-50: #e8f6ef;
+  --warn-600: #b8730f;
+  --warn-50: #fdf3e4;
+  --fault-600: #c0362c;
+  --fault-50: #fbeceb;
+
+  --focus-ring: color-mix(in srgb, var(--brand-600) 45%, transparent);
+
+  /* ---------- 2. TYPOGRAPHY --------------------------------
+     Two families only. Display face is tighter and set at
+     negative tracking; text face never goes below 0.875rem.  */
+  --font-display: 'Inter Tight', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-text: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, monospace;
+
+  --fs-display: clamp(2.75rem, 1.35rem + 5.4vw, 5.25rem);
+  --fs-h1: clamp(2.125rem, 1.35rem + 2.9vw, 3.5rem);
+  --fs-h2: clamp(1.625rem, 1.25rem + 1.5vw, 2.375rem);
+  --fs-h3: clamp(1.25rem, 1.12rem + 0.5vw, 1.5rem);
+  --fs-h4: 1.0625rem;
+  --fs-lg: 1.125rem;
+  --fs-md: 1rem;
+  --fs-sm: 0.9375rem;
+  --fs-xs: 0.8125rem;
+  --fs-2xs: 0.6875rem;
+
+  --lh-tight: 0.98;
+  --lh-snug: 1.14;
+  --lh-normal: 1.45;
+  --lh-loose: 1.62;
+
+  --ls-display: -0.035em;
+  --ls-heading: -0.022em;
+  --ls-body: -0.011em;
+  --ls-caps: 0.09em;
+
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  /* ---------- 3. SPACE -------------------------------------
+     4pt base. Steps are named by size, not by purpose, so the
+     same rhythm applies to padding, gap and margin alike.     */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 20px;
+  --s-6: 24px;
+  --s-8: 32px;
+  --s-10: 40px;
+  --s-12: 48px;
+  --s-16: 64px;
+  --s-20: 80px;
+  --s-24: 96px;
+  --s-32: 128px;
+
+  /* ---------- 4. RADIUS ------------------------------------ */
+  --r-xs: 8px;
+  --r-sm: 12px;
+  --r-md: 16px;
+  --r-lg: 22px;
+  --r-xl: 30px;
+  --r-pill: 999px;
+
+  /* ---------- 5. ELEVATION ---------------------------------
+     Shadows are ambient + directional pairs. Level 3 is the
+     only one allowed to travel (used by lifted surfaces).     */
+  --e-1: 0 1px 2px rgba(20, 20, 20, 0.05), 0 1px 3px rgba(20, 20, 20, 0.04);
+  --e-2: 0 2px 6px rgba(20, 20, 20, 0.06), 0 8px 20px rgba(20, 20, 20, 0.07);
+  --e-3: 0 6px 16px rgba(20, 20, 20, 0.08), 0 18px 48px rgba(20, 20, 20, 0.12);
+  --e-inset: inset 0 0 0 1px var(--line);
+
+  /* ---------- 6. MOTION ------------------------------------
+     One signature curve. Everything that moves uses it, so
+     unrelated transitions still feel like one hand made them. */
+  --ease: cubic-bezier(0.35, 0, 0, 1); /* signature           */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --dur-1: 120ms; /* colour, opacity on small elements        */
+  --dur-2: 220ms; /* buttons, hovers, hairlines              */
+  --dur-3: 400ms; /* panels, accordions                      */
+  --dur-4: 620ms; /* morphs between two layouts              */
+  --dur-5: 900ms; /* entrance reveals                        */
+
+  /* ---------- 7. LAYOUT ------------------------------------
+     Vertical hierarchy is enforced by exactly three rhythms:
+     section, block and stack. Nothing else sets vertical gaps.*/
+  --container: 1264px;
+  --container-narrow: 780px;
+  --gutter: clamp(20px, 4.2vw, 56px);
+
+  --rhythm-section: clamp(80px, 8.5vw, 152px); /* between sections   */
+  --rhythm-block: clamp(40px, 4.2vw, 72px); /* head to body          */
+  --rhythm-stack: var(--s-6); /* item to item                        */
+
+  --header-h: 76px;
+  --header-h-compact: 68px;
+
+  /* ---------- 8. Z-INDEX ----------------------------------- */
+  --z-base: 1;
+  --z-sticky: 40;
+  --z-header: 60; /* header always above the morph            */
+  --z-overlay: 80;
+  --z-toast: 100;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-1: 1ms;
+    --dur-2: 1ms;
+    --dur-3: 1ms;
+    --dur-4: 1ms;
+    --dur-5: 1ms;
+  }
+}
